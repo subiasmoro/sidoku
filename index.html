@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Aplikasi</title>
+  <title>SiDoku</title>
   <style>
     :root {
       --bg: #eef6f9;
@@ -37,8 +37,6 @@
     .topbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       padding: 10px 16px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -52,37 +50,20 @@
       text-overflow: ellipsis;
     }
 
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
       padding: 6px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
       font-size: 0.85rem;
       text-decoration: none;
       cursor: pointer;
     }
 
     .btn:hover {
-      background: #f4fafc;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
       background: var(--accent-hover);
     }
 
@@ -138,19 +119,13 @@
   <div class="page">
     <header class="topbar">
       <div class="brand" id="pageTitle">SiDoku</div>
-      <div class="actions">
-        <button class="btn" type="button" id="reloadBtn">Muat Ulang</button>
-        <a class="btn btn-primary" id="openDirect" href="#" target="_blank" rel="noopener noreferrer">
-          Buka Penuh
-        </a>
-      </div>
     </header>
 
     <main class="frame-wrap">
       <div class="status" id="statusBox">
         <div class="spinner" id="spinner"></div>
-        <div id="statusText">Memuat aplikasi dari Google Apps Script...</div>
-        <a class="btn btn-primary" id="fallbackLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+        <div id="statusText">Memuat aplikasi SiDoku...</div>
+        <a class="btn" id="fallbackLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
           Buka di Tab Baru
         </a>
       </div>
@@ -167,20 +142,17 @@
   <script>
     // Ganti URL di bawah dengan Web App URL Google Apps Script Anda (akhiran /exec)
     const GAS_URL = "https://script.google.com/macros/s/AKfycbyRBgji_oBjlEsebZLDAtPi1SIzgzYBpJd1CfZCo5DR6tqEUdAYGouupR-XX1w9DT_skg/exec";
-    const APP_TITLE = "SiDoku";
+    const APP_TITLE = "Portal Aplikasi";
 
     const frame = document.getElementById("gasFrame");
     const statusBox = document.getElementById("statusBox");
     const spinner = document.getElementById("spinner");
     const statusText = document.getElementById("statusText");
-    const openDirect = document.getElementById("openDirect");
     const fallbackLink = document.getElementById("fallbackLink");
-    const reloadBtn = document.getElementById("reloadBtn");
     const pageTitle = document.getElementById("pageTitle");
 
     document.title = APP_TITLE;
     pageTitle.textContent = APP_TITLE;
-    openDirect.href = GAS_URL;
     fallbackLink.href = GAS_URL;
 
     let loadTimeout;
@@ -211,8 +183,6 @@
       clearTimeout(loadTimeout);
       statusBox.classList.add("hidden");
     });
-
-    reloadBtn.addEventListener("click", loadApp);
 
     loadApp();
   </script>
